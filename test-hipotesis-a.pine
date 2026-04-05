@@ -1,0 +1,111 @@
+//@version=6
+indicator("Oracle Numeris — Hipótesis A (Test)", overlay=true, max_labels_count=500)
+
+// =============================================================================
+// HIPÓTESIS A — AND de 4 condiciones independientes
+//
+// Señal de compra  = momentum alcista AND dirección alcista AND tendencia fuerte AND volumen alto
+// Señal de venta   = momentum bajista AND dirección bajista AND tendencia fuerte AND volumen alto
+//
+// Factores:
+//   1. Momentum      → RSI por encima/debajo del nivel central (default 50)
+//   2. Direccionalidad → Histograma MACD positivo/negativo
+//   3. Fuerza         → ADX por encima de umbral mínimo
+//   4. Volumen        → Volumen actual por encima del promedio × multiplicador
+// =============================================================================
+
+
+// ─── INPUTS ───────────────────────────────────────────────────────────────────
+
+// Momentum — RSI
+i_rsi_period    = input.int(14,   "Período",          group="1 · Momentum (RSI)",       minval=1)
+i_rsi_nivel     = input.int(50,   "Nivel central",    group="1 · Momentum (RSI)",       minval=1, maxval=99, tooltip="Trigger: compra cuando RSI cae bajo el nivel, venta cuando RSI sube sobre el nivel")
+
+// Direccionalidad — MACD
+i_macd_fast     = input.int(12,   "Rápida",           group="2 · Direccionalidad (MACD)", minval=1)
+i_macd_slow     = input.int(26,   "Lenta",            group="2 · Direccionalidad (MACD)", minval=1)
+i_macd_signal   = input.int(9,    "Señal",            group="2 · Direccionalidad (MACD)", minval=1)
+
+// Fuerza — ADX
+i_adx_period    = input.int(14,   "Período",          group="3 · Fuerza (ADX)",         minval=1)
+i_adx_umbral    = input.int(20,   "Umbral mínimo",    group="3 · Fuerza (ADX)",         minval=1, maxval=100, tooltip="Sin señal si ADX está por debajo de este valor (mercado lateral)")
+
+// Volumen
+i_vol_period    = input.int(20,   "Período SMA",      group="4 · Volumen",              minval=1)
+i_vol_mult      = input.float(1.0,"Multiplicador",    group="4 · Volumen",              minval=0.1, step=0.1, tooltip="Volumen debe superar: SMA(vol) × multiplicador")
+
+// Diagnóstico
+i_debug         = input.bool(false, "Mostrar condiciones activas", group="Diagnóstico", tooltip="Colorea el fondo según qué condiciones se cumplen")
+
+
+// ─── CÁLCULOS ─────────────────────────────────────────────────────────────────
+
+// Factor 1 — Momentum (RSI)
+// FILTRO: el RSI debe estar del lado correcto (zona de compra o venta)
+rsi_val            = ta.rsi(close, i_rsi_period)
+cond_momentum_bull = rsi_val < i_rsi_nivel   // RSI en zona baja → zona de compra
+cond_momentum_bear = rsi_val > i_rsi_nivel   // RSI en zona alta → zona de venta
+
+// Factor 2 — Direccionalidad (MACD histograma)
+// TRIGGER: el histograma cruza cero — inversión de momentum
+[_macd_line, _signal_line, macd_hist] = ta.macd(close, i_macd_fast, i_macd_slow, i_macd_signal)
+cond_dir_bull   = macd_hist > 0   // histograma positivo = dirección alcista
+cond_dir_bear   = macd_hist < 0   // histograma negativo = dirección bajista
+
+// Factor 3 — Fuerza (ADX)
+[_diplus, _diminus, adx_val] = ta.dmi(i_adx_period, i_adx_period)
+cond_fuerza     = adx_val > i_adx_umbral
+
+// Factor 4 — Volumen sobre promedio
+vol_avg         = ta.sma(volume, i_vol_period)
+cond_volumen    = volume > vol_avg * i_vol_mult
+
+
+// ─── SEÑALES ──────────────────────────────────────────────────────────────────
+
+senal_compra = cond_dir_bull and cond_momentum_bull and cond_fuerza
+senal_venta  = cond_dir_bear and cond_momentum_bear and cond_fuerza
+
+
+// ─── VISUALIZACIÓN ────────────────────────────────────────────────────────────
+
+// Señales principales usando label.new() — quedan fijas al bar_index y al precio,
+// no se mueven con el zoom ni el scroll del gráfico
+if senal_compra
+    label.new(
+         x         = time,
+         y         = close,
+         xloc      = xloc.bar_time,
+         text      = "Comprar",
+         style     = label.style_label_up,
+         color     = color.rgb(27, 120, 27),
+         textcolor = color.white,
+         size      = size.small)
+
+if senal_venta
+    label.new(
+         x         = time,
+         y         = close,
+         xloc      = xloc.bar_time,
+         text      = "Vender",
+         style     = label.style_label_down,
+         color     = color.new(color.fuchsia, 0),
+         textcolor = color.white,
+         size      = size.small)
+
+
+// ─── DIAGNÓSTICO ──────────────────────────────────────────────────────────────
+// Colorea el fondo para ver qué condiciones están activas en cada vela
+
+// Contar cuántas condiciones alcistas/bajistas están activas
+n_bull = (cond_momentum_bull ? 1 : 0) + (cond_dir_bull ? 1 : 0) + (cond_fuerza ? 1 : 0) + (cond_volumen ? 1 : 0)
+n_bear = (cond_momentum_bear ? 1 : 0) + (cond_dir_bear ? 1 : 0) + (cond_fuerza ? 1 : 0) + (cond_volumen ? 1 : 0)
+
+bg_color = i_debug ?
+     senal_compra ? color.new(color.rgb(27, 120, 27), 70) :
+     senal_venta  ? color.new(color.fuchsia,          70) :
+     n_bull == 3  ? color.new(color.rgb(27, 120, 27), 88) :
+     n_bear == 3  ? color.new(color.fuchsia,          88) :
+     na : na
+
+bgcolor(bg_color)

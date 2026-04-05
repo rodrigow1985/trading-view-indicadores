@@ -1,0 +1,14 @@
+# Dependencias
+node_modules/
+web/node_modules/
+
+# Build output
+web/build/
+web/.docusaurus/
+
+# Claude Code (archivos de sesión local)
+.claude/
+
+# OS
+.DS_Store
+Thumbs.db

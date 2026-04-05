@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "skills": {
+    "pine-developer": {
+      "source": "traderspost/pinescript-agents",
+      "sourceType": "github",
+      "computedHash": "e520380e5810883d55f3e4ea474a2157b00bd4bb181e0bf6fc8826e01bda446c"
+    },
+    "pine-optimizer": {
+      "source": "traderspost/pinescript-agents",
+      "sourceType": "github",
+      "computedHash": "9dc64e97c0a53bb027deca24892deb20c3b55e042ea627736bd3dec5991cc00d"
+    },
+    "pine-publisher": {
+      "source": "traderspost/pinescript-agents",
+      "sourceType": "github",
+      "computedHash": "b95edca8a11a06467b9bcb200d16a228bd5263ebd8bd86a9bd5cc7592bb19402"
+    }
+  }
+}
