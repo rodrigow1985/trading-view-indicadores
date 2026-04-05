@@ -3,7 +3,7 @@ import type {Config} from '@docusaurus/types';
 import type * as Preset from '@docusaurus/preset-classic';
 
 const config: Config = {
-  title: 'Oracle Numeris',
+  title: 'Compass',
   tagline: 'Indicador de señales para TradingView — Pine Script v6',
   favicon: 'img/favicon.ico',
 
@@ -14,7 +14,7 @@ const config: Config = {
   url: 'https://your-docusaurus-site.example.com',
   baseUrl: '/',
 
-  organizationName: 'oracle-numeris',
+  organizationName: 'compass',
   projectName: 'trading-view-indicadores',
 
   onBrokenLinks: 'throw',
@@ -46,7 +46,7 @@ const config: Config = {
       respectPrefersColorScheme: true,
     },
     navbar: {
-      title: 'Oracle Numeris',
+      title: 'Compass',
       items: [
         {
           type: 'docSidebar',
@@ -63,7 +63,7 @@ const config: Config = {
     },
     footer: {
       style: 'dark',
-      copyright: `Oracle Numeris © ${new Date().getFullYear()}`,
+      copyright: `Compass © ${new Date().getFullYear()}`,
     },
     prism: {
       theme: prismThemes.github,

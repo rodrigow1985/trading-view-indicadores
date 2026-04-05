@@ -104,11 +104,11 @@ osc_base = (comp_momentum * w_momentum) +
 // Amplificación por volumen
 // El volumen solo amplifica en la dirección del oscilador base
 vol_mult = 1 + (comp_volumen * w_volumen)
-oracle_osc = osc_base * vol_mult
+compass_osc = osc_base * vol_mult
 
 // Señales por cruce de cero
-comprar = ta.crossover(oracle_osc, 0)    // oscilador cruza de negativo a positivo
-vender  = ta.crossunder(oracle_osc, 0)  // oscilador cruza de positivo a negativo
+comprar = ta.crossover(compass_osc, 0)    // oscilador cruza de negativo a positivo
+vender  = ta.crossunder(compass_osc, 0)  // oscilador cruza de positivo a negativo
 ```
 
 ---
@@ -122,7 +122,7 @@ vender  = ta.crossunder(oracle_osc, 0)  // oscilador cruza de positivo a negativ
                                              │
    DMI(14) (+DI−-DI) × ADX_amplif ──────────┤ × 0.25
                                              │
-                              oracle_osc ◄──┘
+                              compass_osc ◄──┘
                                   │
                           × (1 + vol_mult)
                                   │
@@ -150,12 +150,12 @@ Vela alcista en desarrollo:
 Esto replica exactamente el comportamiento visual observado: la señal aparece y desaparece mientras la vela se forma.
 
 **Señales consecutivas:**
-Si el oscilador permanece positivo durante varias velas, el cruce solo se registra una vez (en el primer crossover). Esto generaría menos señales consecutivas que la Hipótesis A. Para replicar señales consecutivas como en los ejemplos, se puede usar `oracle_osc > 0` en lugar del cruce:
+Si el oscilador permanece positivo durante varias velas, el cruce solo se registra una vez (en el primer crossover). Esto generaría menos señales consecutivas que la Hipótesis A. Para replicar señales consecutivas como en los ejemplos, se puede usar `compass_osc > 0` en lugar del cruce:
 
 ```
 // Variante con señales continuas (mientras el oscilador sea positivo):
-comprar = oracle_osc > 0
-vender  = oracle_osc < 0
+comprar = compass_osc > 0
+vender  = compass_osc < 0
 ```
 
 ---
@@ -166,7 +166,7 @@ vender  = oracle_osc < 0
 - Explica mejor el comportamiento de aparecer/desaparecer durante la vela
 - Un único número (el oscilador) resume el estado del mercado
 - Visualmente comparable contra los paneles de oscilador del ejemplo 3 y 4
-- Permite implementar un panel separado (Oracle Oscillator = este oscilador)
+- Permite implementar un panel separado (Compass Oscillator = este oscilador)
 
 **Debilidades:**
 - La más compleja de implementar
@@ -175,7 +175,7 @@ vender  = oracle_osc < 0
 - Sensible al ruido en timeframes bajos
 
 **Hipótesis secundaria interesante:**
-El Oracle Oscillator (indicador #2 del paquete) podría SER este mismo oscilador mostrado en un panel separado. Los "Bull" que aparecen en el panel medio de los ejemplos 3 y 4 podrían ser los cruces de este oscilador desde abajo de cero.
+El Compass Oscillator (indicador #2 del paquete) podría SER este mismo oscilador mostrado en un panel separado. Los "Bull" que aparecen en el panel medio de los ejemplos 3 y 4 podrían ser los cruces de este oscilador desde abajo de cero.
 
 ---
 
@@ -194,9 +194,9 @@ El Oracle Oscillator (indicador #2 del paquete) podría SER este mismo oscilador
 
 - [x] Implementado en Pine Script → `test-hipotesis-c.pine`
 - [x] Comparado visualmente con ejemplos (prueba-9)
-- [ ] Calibración de pesos pendiente — señales no coinciden suficientemente con Oracle
+- [ ] Calibración de pesos pendiente — señales no coinciden suficientemente con Compass
 - [ ] Panel del oscilador visualizado
-- [ ] Comparado con Oracle Oscillator (indicador #2)
+- [ ] Comparado con Compass Oscillator (indicador #2)
 - [ ] Validado o descartado
 
 ## Notas de calibración

@@ -7,7 +7,7 @@ sidebar_position: 3
 
 # Safeguard
 
-El Safeguard es un filtro multi-timeframe que **valida** las señales Oracle verificando que existan también en temporalidades superiores e inferiores.
+El Safeguard es un filtro multi-timeframe que **valida** las señales Compass verificando que existan también en temporalidades superiores e inferiores.
 
 ## Cómo funciona
 

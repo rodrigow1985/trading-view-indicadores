@@ -10,7 +10,7 @@ sidebar_position: 1
 Versión actual del indicador en desarrollo. Copiá el código y pegalo en el **Pine Editor** de TradingView.
 
 :::warning En desarrollo
-Este código corresponde a la Hipótesis C de la fórmula de señales. Las señales de compra/venta están siendo calibradas para replicar el comportamiento del Oracle Numeris original.
+Este código corresponde a la Hipótesis C de la fórmula de señales. Las señales de compra/venta están siendo calibradas para replicar el comportamiento del Compass original.
 :::
 
 ## Cómo usar
@@ -24,7 +24,7 @@ Este código corresponde a la Hipótesis C de la fórmula de señales. Las seña
 
 ```pine
 //@version=6
-indicator("Oracle Numeris — Hipótesis C (Test)", overlay=true, max_labels_count=500)
+indicator("Compass — Hipótesis C (Test)", overlay=true, max_labels_count=500)
 
 // =============================================================================
 // HIPÓTESIS C — Oscilador custom que cruza cero
@@ -105,16 +105,16 @@ osc_base   = (comp_momentum * i_w_momentum) +
              (comp_fuerza   * i_w_fuerza)
 
 vol_amplif  = 1.0 + (comp_volumen * i_w_volumen)
-oracle_osc  = osc_base * vol_amplif
+compass_osc  = osc_base * vol_amplif
 
 // Suavizado EMA para reducir ruido antes de detectar cruces
-oracle_osc_smooth = ta.ema(oracle_osc, i_suavizado)
+compass_osc_smooth = ta.ema(compass_osc, i_suavizado)
 
 
 // ─── SEÑALES ──────────────────────────────────────────────────────────────────
 
-senal_compra = i_modo_continuo ? oracle_osc_smooth >  i_umbral : ta.crossover(oracle_osc_smooth,  i_umbral)
-senal_venta  = i_modo_continuo ? oracle_osc_smooth < -i_umbral : ta.crossunder(oracle_osc_smooth, -i_umbral)
+senal_compra = i_modo_continuo ? compass_osc_smooth >  i_umbral : ta.crossover(compass_osc_smooth,  i_umbral)
+senal_venta  = i_modo_continuo ? compass_osc_smooth < -i_umbral : ta.crossunder(compass_osc_smooth, -i_umbral)
 
 
 // ─── VISUALIZACIÓN ────────────────────────────────────────────────────────────
@@ -147,8 +147,8 @@ if senal_venta
 bg_color = i_debug ?
      senal_compra                      ? color.new(color.rgb(27, 120, 27), 60) :
      senal_venta                       ? color.new(color.fuchsia,          60) :
-     oracle_osc_smooth >  i_umbral     ? color.new(color.rgb(27, 120, 27), 88) :
-     oracle_osc_smooth < -i_umbral     ? color.new(color.fuchsia,          88) :
+     compass_osc_smooth >  i_umbral     ? color.new(color.rgb(27, 120, 27), 88) :
+     compass_osc_smooth < -i_umbral     ? color.new(color.fuchsia,          88) :
      na : na
 
 bgcolor(bg_color)
@@ -158,8 +158,8 @@ if i_mostrar_val
          x         = time,
          y         = high,
          xloc      = xloc.bar_time,
-         text      = str.tostring(math.round(oracle_osc_smooth * 1000) / 1000),
+         text      = str.tostring(math.round(compass_osc_smooth * 1000) / 1000),
          style     = label.style_none,
-         textcolor = oracle_osc_smooth > 0 ? color.rgb(27, 120, 27) : color.fuchsia,
+         textcolor = compass_osc_smooth > 0 ? color.rgb(27, 120, 27) : color.fuchsia,
          size      = size.tiny)
 ```

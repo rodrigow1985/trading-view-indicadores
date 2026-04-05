@@ -1,6 +1,6 @@
-# Oracle Numeris — Hipótesis de Fórmula de Señales
+# Compass — Hipótesis de Fórmula de Señales
 
-Ingeniería inversa de la lógica de compra/venta del Oracle Numeris.
+Ingeniería inversa de la lógica de compra/venta del Compass.
 
 ## Qué sabemos con certeza
 

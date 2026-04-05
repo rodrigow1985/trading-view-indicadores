@@ -1,6 +1,6 @@
-# Oracle Numeris — Documento Funcional
+# Compass — Documento Funcional
 
-Descripción funcional del indicador Oracle Numeris: qué hace cada módulo, cómo se visualiza en el gráfico, lógica interna y estrategia de uso.
+Descripción funcional del indicador Compass: qué hace cada módulo, cómo se visualiza en el gráfico, lógica interna y estrategia de uso.
 
 **Fuentes:**
 - Capturas: `images/*.jpg`
@@ -10,7 +10,7 @@ Descripción funcional del indicador Oracle Numeris: qué hace cada módulo, có
 
 ---
 
-## Qué es Oracle Numeris
+## Qué es Compass
 
 Es un "super indicador" que agrupa múltiples indicadores técnicos en uno solo, simplificando visualmente el gráfico. Internamente analiza: **momentum, direccionalidad, fuerza y volumen**.
 
@@ -24,9 +24,9 @@ Es un "super indicador" que agrupa múltiples indicadores técnicos en uno solo,
 
 | # | Indicador | Tipo | Para qué sirve |
 |---|-----------|------|-----------------|
-| 1 | **Oracle Numeris** | Overlay | Indicador principal: señales, EMAs, S/R, Fibonacci, ADX, Bollinger, pivotes |
-| 2 | Oracle Oscillator | Panel inferior | Oscilador que usa volumen y volatilidad. Muestra fuerza/dirección de tendencia (colores verde/rojo que se intensifican), señales de compraventa y divergencias alcistas/bajistas. Bueno para mercados laterales |
-| 3 | Oracle Volume Profile | Overlay | Indicador **separado** (no módulo interno). Volumen lateral por nivel de precio con POC, área de valor configurable y rango visible. Requiere TradingView Premium |
+| 1 | **Compass** | Overlay | Indicador principal: señales, EMAs, S/R, Fibonacci, ADX, Bollinger, pivotes |
+| 2 | Compass Oscillator | Panel inferior | Oscilador que usa volumen y volatilidad. Muestra fuerza/dirección de tendencia (colores verde/rojo que se intensifican), señales de compraventa y divergencias alcistas/bajistas. Bueno para mercados laterales |
+| 3 | Compass Volume Profile | Overlay | Indicador **separado** (no módulo interno). Volumen lateral por nivel de precio con POC, área de valor configurable y rango visible. Requiere TradingView Premium |
 
 > Este documento cubre el indicador #1.
 
@@ -47,7 +47,7 @@ Es un "super indicador" que agrupa múltiples indicadores técnicos en uno solo,
 
 El módulo principal del indicador. Genera señales visuales de compra y venta basadas en análisis interno de múltiples factores.
 
-#### Modo: Señales Oracle (normal)
+#### Modo: Señales Compass (normal)
 
 Genera señales directamente en el timeframe actual combinando internamente:
 
@@ -74,7 +74,7 @@ Genera señales directamente en el timeframe actual combinando internamente:
 
 #### Modo: Safeguard (filtrado)
 
-Suaviza las señales Oracle para **minimizarlas y dejar solo las prioritarias**. Internamente usa multi-timeframe: valida que la señal también exista en una temporalidad superior y una inferior.
+Suaviza las señales Compass para **minimizarlas y dejar solo las prioritarias**. Internamente usa multi-timeframe: valida que la señal también exista en una temporalidad superior y una inferior.
 
 ```
     H1   ──┐
@@ -158,13 +158,13 @@ Dos módulos de S/R con nombres confirmados en `inputs-completo.jpg`:
     ────────────  Soporte importante (línea larga)
 ```
 
-> El usuario del video-2 recomienda cambiar todos los colores a **gris** porque "una resistencia se transforma en soporte y viceversa". Los niveles S/R coinciden con zonas de volumen lateral (visible con Oracle Volume Profile).
+> El usuario del video-2 recomienda cambiar todos los colores a **gris** porque "una resistencia se transforma en soporte y viceversa". Los niveles S/R coinciden con zonas de volumen lateral (visible con Compass Volume Profile).
 
 ---
 
 ### 5. Perfil de Volumen
 
-Módulo integrado dentro del Oracle Numeris (además de existir como indicador separado Oracle Volume Profile). Confirmado en `inputs-completo.jpg` (V.3.1).
+Módulo integrado dentro del Compass (además de existir como indicador separado Compass Volume Profile). Confirmado en `inputs-completo.jpg` (V.3.1).
 
 **Descripción:** Muestra la cantidad de operaciones negociadas a diferentes niveles de precio. Identifica zonas de alto interés del activo que actúan como soporte o resistencia. Tooltip oficial: *"Nos indica la cantidad de operaciones que se negocian en diferentes precios. Ayuda a identificar zonas con gran interés del activo, lo que puede identificar áreas de soporte y resistencia."*
 
@@ -367,7 +367,7 @@ Extraída de video-1 y video-2.
 ### Para compra (long)
 
 ```
-    1. ✅ Señal de compra del Oracle Numeris activa
+    1. ✅ Señal de compra del Compass activa
     2. ✅ Precio por encima de EMA lenta y EMA de tendencia
          (defaults: EMA 20/55/200 — video-1 usa EMA 50/200 personalizados)
     3. ✅ ADX mostrando puntitos (tendencia fuerte) o oscilador confirmando
@@ -391,7 +391,7 @@ Extraída de video-1 y video-2.
 ## Relaciones entre módulos
 
 ```
-    Señales Oracle ──────────┐
+    Señales Compass ─────────┐
          │                   │
          ├── ADX confirma ───┤
          │   fuerza          │

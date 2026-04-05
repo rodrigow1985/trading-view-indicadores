@@ -1,5 +1,5 @@
 //@version=6
-indicator("Oracle Numeris — Hipótesis A (Test)", overlay=true, max_labels_count=500)
+indicator("Compass — Hipótesis A (Test)", overlay=true, max_labels_count=500)
 
 // =============================================================================
 // HIPÓTESIS A — AND de 4 condiciones independientes

@@ -1,11 +1,11 @@
 ---
 id: senales
-title: Señales Oracle
-sidebar_label: Señales Oracle
+title: Señales Compass
+sidebar_label: Señales Compass
 sidebar_position: 1
 ---
 
-# Señales Oracle (Compra / Venta)
+# Señales Compass (Compra / Venta)
 
 Las señales son el núcleo del indicador. Aparecen directamente sobre el gráfico de precio como etiquetas de texto.
 

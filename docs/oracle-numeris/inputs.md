@@ -1,6 +1,6 @@
-# Oracle Numeris — Parametría (Inputs, Estilos, Visibilidad)
+# Compass — Parametría (Inputs, Estilos, Visibilidad)
 
-Referencia técnica de las 3 pestañas de configuración del indicador Oracle Numeris. Para la descripción funcional de cada módulo, ver `funcional.md`.
+Referencia técnica de las 3 pestañas de configuración del indicador Compass. Para la descripción funcional de cada módulo, ver `funcional.md`.
 
 **Versión:** Oracle Numeris V.3.1
 
@@ -19,7 +19,7 @@ Referencia técnica de las 3 pestañas de configuración del indicador Oracle Nu
 | Input | Tipo | Default | Opciones | Notas |
 |-------|------|---------|----------|-------|
 | Usar Señales | `input.bool` | `true` | — | Activa/desactiva las señales de compra y venta |
-| Tipo de Señales | `input.string` | `"Usar Señales Oracle"` | `"Usar Señales Oracle"`, `"Usar Safeguard"` | Alterna entre señales estándar y el modo Safeguard |
+| Tipo de Señales | `input.string` | `"Usar Señales Compass"` | `"Usar Señales Compass"`, `"Usar Safeguard"` | Alterna entre señales estándar y el modo Safeguard |
 
 ### 2. TAKE PROFIT
 
@@ -88,7 +88,7 @@ Referencia técnica de las 3 pestañas de configuración del indicador Oracle Nu
 
 ### 10. PERFIL DE VOLUMEN
 
-Módulo integrado dentro del Oracle Numeris (además de existir como indicador separado Oracle Volume Profile). Confirmado en `inputs-completo.jpg`.
+Módulo integrado dentro del Compass (además de existir como indicador separado Compass Volume Profile). Confirmado en `inputs-completo.jpg`.
 
 | Input | Tipo | Default | Opciones | Notas |
 |-------|------|---------|----------|-------|
@@ -166,14 +166,14 @@ Outputs visuales del indicador, en orden. Fuente principal: `estilos-completo.jp
 
 Ubicaciones disponibles (confirmadas en `estilos-opciones-combos.jpg`): Encima de la barra, Debajo de la barra, Parte superior, Parte inferior, Absoluto.
 
-#### Señales Oracle y Safeguard
+#### Señales Compass y Safeguard
 
 Las señales se renderizan como **cajas de label con texto** ("Comprar" / "Vender"), no como shapes simples. Confirmado en `signals-buy-sell-example.jpg`.
 
 | # | Output | Color | Ubicación | Fuente |
 |---|--------|-------|-----------|--------|
-| 1 | Compra | Verde | Debajo de la barra | Señal Oracle — `estilos-completo.jpg` |
-| 2 | Venta | Magenta/Rosa | Encima de la barra | Señal Oracle — `estilos-completo.jpg` |
+| 1 | Compra | Verde | Debajo de la barra | Señal Compass — `estilos-completo.jpg` |
+| 2 | Venta | Magenta/Rosa | Encima de la barra | Señal Compass — `estilos-completo.jpg` |
 | 3 | Compra | Teal/Cyan | Absoluto | Señal Safeguard — `estilos-completo.jpg` |
 | 4 | Venta | Rojo | Absoluto | Señal Safeguard — `estilos-completo.jpg` |
 
@@ -311,7 +311,7 @@ Configuración estándar de TradingView — controla en qué temporalidades se m
 
 | Item | Estado | Notas |
 |------|--------|-------|
-| Fórmula exacta de señales Oracle | Desconocido | Combina momentum + direccionalidad + fuerza + volumen |
+| Fórmula exacta de señales Compass | Desconocido | Combina momentum + direccionalidad + fuerza + volumen |
 | Parámetros internos del ADX | Desconocido | Genera 2 outputs (Bull/Bear). Sin período/umbral visible. Módulo no en V.3.1 |
 | Multiplicador de Bollinger | Desconocido | Probablemente fijo en 2.0. Solo input de períodos (20). Módulo no en V.3.1 |
 | MA4 período default | Desconocido | Módulo no en V.3.1. Período nunca visible en capturas |

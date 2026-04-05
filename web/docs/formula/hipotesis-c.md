@@ -15,14 +15,14 @@ comp_dir       = clamp(MACD_hist / ATR, -1, 1) // -1 a +1
 comp_fuerza    = (DI+ - DI-) / 100 × (ADX/40) // -1 a +1
 comp_volumen   = clamp((vol/sma_vol - 1) / 2, 0, 1) // 0 a 1 (amplificador)
 
-osc_base   = comp_momentum×0.35 + comp_dir×0.30 + comp_fuerza×0.25
-oracle_osc = osc_base × (1 + comp_volumen×0.10)
+osc_base    = comp_momentum×0.35 + comp_dir×0.30 + comp_fuerza×0.25
+compass_osc = osc_base × (1 + comp_volumen×0.10)
 
-Comprar = ta.crossover(EMA(oracle_osc, 3),  0.1)
-Vender  = ta.crossunder(EMA(oracle_osc, 3), -0.1)
+Comprar = ta.crossover(EMA(compass_osc, 3),  0.1)
+Vender  = ta.crossunder(EMA(compass_osc, 3), -0.1)
 ```
 
-**Estado**: Implementada. En calibración — las señales no coinciden perfectamente con el Oracle Numeris original. Pendiente de ajuste de pesos.
+**Estado**: Implementada. En calibración — las señales no coinciden perfectamente con el Compass original. Pendiente de ajuste de pesos.
 
 ## Por qué esta hipótesis
 

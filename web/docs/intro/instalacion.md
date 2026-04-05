@@ -13,7 +13,7 @@ sidebar_position: 2
 2. Borrá el contenido por defecto
 3. Copiá el código desde la sección [Código Pine Script](/codigo/pine-script)
 4. Pegalo en el editor
-5. Hacé click en **Save** (guardá con un nombre, ej: "Oracle Numeris v3.1")
+5. Hacé click en **Save** (guardá con un nombre, ej: "Compass v3.1")
 6. Hacé click en **Add to chart**
 
 :::tip
@@ -25,7 +25,7 @@ Si ya tenés una versión anterior cargada, primero removela del gráfico antes 
 Si adquiriste acceso al indicador original:
 
 1. En TradingView, andá a **Indicators** (o Indicadores)
-2. En la sección **Invite-only scripts**, buscá **Oracle Numeris by Tienda Cripto**
+2. En la sección **Invite-only scripts**, buscá **Compass by Tienda Cripto**
 3. Hacé click → **Add to chart**
 
 ## Configuración inicial recomendada

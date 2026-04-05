@@ -1,13 +1,15 @@
 ---
 id: que-es
-title: ¿Qué es Oracle Numeris?
+title: ¿Qué es Compass?
 sidebar_label: ¿Qué es?
 sidebar_position: 1
 ---
 
-# ¿Qué es Oracle Numeris?
+# ¿Qué es Compass?
 
-Oracle Numeris V.3.1 es un paquete de indicadores para TradingView que genera **señales de compra y venta** basadas en la combinación de cuatro factores de mercado:
+> **Compass** /ˈkʌmpəs/ — *sustantivo*. Instrumento de navegación que combina múltiples referencias para determinar posición y dirección con precisión. Como la brújula del navegante, este indicador integra momentum, direccionalidad, fuerza y volumen para orientarte en cualquier mercado.
+
+Compass V.3.1 es un paquete de indicadores para TradingView que genera **señales de compra y venta** basadas en la combinación de cuatro factores de mercado:
 
 | Factor | Indicador base | Función |
 |--------|---------------|---------|
@@ -20,7 +22,7 @@ Oracle Numeris V.3.1 es un paquete de indicadores para TradingView que genera **
 
 El paquete está compuesto por tres indicadores complementarios:
 
-### 1. Oracle Numeris (overlay)
+### 1. Compass (overlay)
 El indicador principal. Se superpone sobre el gráfico de precio y muestra:
 - Señales de compra ("Comprar") en verde
 - Señales de venta ("Vender") en magenta
@@ -28,10 +30,10 @@ El indicador principal. Se superpone sobre el gráfico de precio y muestra:
 - Niveles de soporte y resistencia
 - Take Profit en 3 niveles
 
-### 2. Oracle Oscillator (panel inferior)
+### 2. Compass Oscillator (panel inferior)
 Oscilador que muestra la fuerza y dirección de la señal en tiempo real. Complementa al indicador principal visualizando el estado interno del mercado.
 
-### 3. Oracle Volume Profile (overlay)
+### 3. Compass Volume Profile (overlay)
 Perfil de volumen integrado. Muestra el Point of Control (POC) y las áreas de valor donde se concentró el mayor volumen histórico.
 
 ## Temporalidades recomendadas
